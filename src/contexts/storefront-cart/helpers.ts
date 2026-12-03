@@ -206,10 +206,6 @@ export const rebuildBundles = (cart: Cart) => {
     }
   })
   itemsMap.forEach((value, key) => {
-    // delete
-    console.log("Processing key:", key, "with value:", value)
-    const isGlasses = isGlassesWithCaseAddOns(value)
-    console.log("isGlasses:", isGlasses)
     // normal item
     if (value.length === 1) {
       // clean up image storage key if item is discounted

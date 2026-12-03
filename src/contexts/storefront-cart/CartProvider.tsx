@@ -276,8 +276,6 @@ export function CartProvider({ children }: Props) {
             lines: lineItems,
           },
         })
-        // delete
-        console.log("addProductToCart response", preShipInsure)
 
         if (!preShipInsure.data?.cartLinesAdd?.cart) {
           throw new Error("Failed to add item to cart")
@@ -323,9 +321,6 @@ export function CartProvider({ children }: Props) {
             lines,
           },
         })
-
-        // delete
-        console.log("addProductsToCart response", preShipInsure)
 
         if (!preShipInsure.data?.cartLinesAdd?.cart) {
           throw new Error("Failed to add item to cart")
@@ -635,9 +630,6 @@ export function CartProvider({ children }: Props) {
           },
         })
 
-        // delete
-        console.log("addProductCustomToCart response", preShipInsure)
-
         if (!preShipInsure.data?.cartLinesAdd?.cart) {
           console.error("No cart returned", preShipInsure, lineItems)
           throw new Error("Failed to add item to cart")
@@ -701,9 +693,6 @@ export function CartProvider({ children }: Props) {
             })),
           },
         })
-
-        // delete
-        console.log("addSunglassesToCart response", preShipInsure)
 
         if (!preShipInsure.data?.cartLinesAdd?.cart) {
           throw new Error("Failed to add item to cart")
@@ -1058,10 +1047,6 @@ export function CartProvider({ children }: Props) {
   )
 
   useEffect(() => {
-    console.log(
-      "customer data changed, updating cart buyer identity",
-      customerData
-    )
     if (customerData) {
       const data = {
         email: customerData?.data?.customer?.emailAddress?.emailAddress,
@@ -1069,7 +1054,6 @@ export function CartProvider({ children }: Props) {
       }
       updateCartBuyerIdentity(data)
     } else {
-      console.log("customer data is null, removing cart buyer identity")
       updateCartBuyerIdentity({
         email: "",
         customerAccessToken: "",
@@ -1100,13 +1084,11 @@ export function CartProvider({ children }: Props) {
         return localCart.value
       }
       try {
-        console.log("initializeCheckout")
         // Check if cart exists
         const cartId = isBrowser ? getCartCookie() : null
         let cart: Cart
         // if Cart exists, fetch it from Shopify
         if (cartId) {
-          console.log("cart id exists")
           // fetch cart and check if completedAt
           const response = await client.request<CartQueryType>(cartQuery, {
             variables: {
@@ -1126,13 +1108,10 @@ export function CartProvider({ children }: Props) {
 
           // If local cart exists, validate it
           if (localCart) {
-            console.log("localCart exists")
             localCart = JSON.parse(localCart) as LocalCart
             const localCartId = localCart.value.id
 
             if (localCartId === response.data.cart.id) {
-              console.log("ids match")
-              console.log("setting cart from local storage")
               cart = await validateLocalCheckout(localCart)
             } else {
               console.log("ids don't match")
@@ -1147,7 +1126,6 @@ export function CartProvider({ children }: Props) {
           }
         } else {
           // if no cart exists, create a new one
-          console.log("no cart id exists, creating new cart")
           cart = (await getNewCart()) as unknown as CartFragmentType
         }
 

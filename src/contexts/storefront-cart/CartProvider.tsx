@@ -276,8 +276,6 @@ export function CartProvider({ children }: Props) {
             lines: lineItems,
           },
         })
-        // delete
-        console.log("addProductToCart response", preShipInsure)
 
         if (!preShipInsure.data?.cartLinesAdd?.cart) {
           throw new Error("Failed to add item to cart")
@@ -323,9 +321,6 @@ export function CartProvider({ children }: Props) {
             lines,
           },
         })
-
-        // delete
-        console.log("addProductsToCart response", preShipInsure)
 
         if (!preShipInsure.data?.cartLinesAdd?.cart) {
           throw new Error("Failed to add item to cart")
@@ -635,9 +630,6 @@ export function CartProvider({ children }: Props) {
           },
         })
 
-        // delete
-        console.log("addProductCustomToCart response", preShipInsure)
-
         if (!preShipInsure.data?.cartLinesAdd?.cart) {
           console.error("No cart returned", preShipInsure, lineItems)
           throw new Error("Failed to add item to cart")
@@ -701,9 +693,6 @@ export function CartProvider({ children }: Props) {
             })),
           },
         })
-
-        // delete
-        console.log("addSunglassesToCart response", preShipInsure)
 
         if (!preShipInsure.data?.cartLinesAdd?.cart) {
           throw new Error("Failed to add item to cart")
